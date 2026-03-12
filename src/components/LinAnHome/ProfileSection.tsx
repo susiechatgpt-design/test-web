@@ -10,7 +10,7 @@ const ProfileSection = () => {
       <div className="relative">
         <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-primary to-accent opacity-20 blur-md"></div>
         <Avatar className="h-32 w-32 border-2 border-primary/20">
-          <AvatarImage src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_c33480f6-e46e-4fdf-a7d2-15df85f01141.jpg" alt="林安" />
+          <AvatarImage src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_05b987db-2440-4424-8195-05d8320bdc9b.jpg" alt="林安" />
           <AvatarFallback className="text-2xl font-bold bg-primary text-primary-foreground">林安</AvatarFallback>
         </Avatar>
       </div>
