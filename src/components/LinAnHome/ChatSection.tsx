@@ -22,10 +22,12 @@ const SUGGESTIONS = [
 const BOT_RESPONSES: Record<string, string> = {
   "现在在做什么?": "最近在搭自己的个人主页, 整理作品集, 同时也正在学习用 AI 工具进行产品化尝试。如果你也对内容策划和 AI 结合感兴趣，欢迎交流！",
   "有哪些作品?": "我在内容策划、AI 应用方面都有一些探索。目前整理中的包括一些自媒体内容策划案、AI 辅助写作工具的使用心得，以及现在你看到的这个个人主页！具体的作品集可以在我们后续的深度对话中慢慢聊。",
-  "怎么联系你?": "可以通过邮件或社交媒体联系到我。由于这个是数字分身，如果你有具体合作意向，建议在聊天框留下你的需求，林安本人看到后会通过相应渠道回复你。或者直接发送'获取联系方式'。"
+  "怎么联系你?": "可以通过邮件或社交媒体联系到我。由于这个是数字分身，如果你有具体合作意向，建议在聊天框留下你的需求，Susie 本人看到后会通过相应渠道回复你。或者直接发送'获取联系方式'。"
 };
 
-const DEFAULT_RESPONSE = "哈喽！我是林安的数字分身。我了解关于林安的职业、作品和兴趣。你可以问我上面的问题，或者直接输入你想了解的内容。";
+const DEFAULT_RESPONSE = "哈喽！我是 Susie 的数字分身。我了解关于 Susie 的职业、作品和兴趣。你可以问我上面的问题，或者直接输入你想了解的内容。";
+const DINGDANGMAO_AVATAR_SRC =
+  "https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_05b987db-2440-4424-8195-05d8320bdc9b.jpg";
 
 const ChatSection = () => {
   const [messages, setMessages] = useState<Message[]>([
@@ -66,7 +68,7 @@ const ChatSection = () => {
 
     // Simulate bot thinking
     setTimeout(() => {
-      let botResponse = BOT_RESPONSES[text] || "这个问题我还在学习中呢。不过林安本人是个喜欢把复杂问题讲成人话的内容策划，也许你可以换个方式问问关于他的职业或作品？";
+      let botResponse = BOT_RESPONSES[text] || "这个问题我还在学习中呢。不过 Susie 本人是个喜欢把复杂问题讲成人话的内容策划，也许你可以换个方式问问关于她的职业或作品？";
       
       if (text.toLowerCase().includes('联系')) {
         botResponse = BOT_RESPONSES["怎么联系你?"];
@@ -109,15 +111,18 @@ const ChatSection = () => {
                   <Avatar className="h-10 w-10 mt-1 flex-shrink-0 border border-primary/10 shadow-sm">
                     {msg.role === 'bot' ? (
                       <>
-                        <AvatarImage src="https://miaoda-site-img.cdn.bcebos.com/images/baidu_image_search_3075801e-101e-493e-b097-416193949159.jpg" />
+                        <AvatarImage src={DINGDANGMAO_AVATAR_SRC} alt="叮当猫" />
                         <AvatarFallback className="bg-primary text-primary-foreground">
                           <Bot className="h-5 w-5" />
                         </AvatarFallback>
                       </>
                     ) : (
-                      <AvatarFallback className="bg-secondary text-primary">
-                        <User className="h-5 w-5" />
-                      </AvatarFallback>
+                      <>
+                        <AvatarImage src={DINGDANGMAO_AVATAR_SRC} alt="叮当猫" />
+                        <AvatarFallback className="bg-secondary text-primary">
+                          <User className="h-5 w-5" />
+                        </AvatarFallback>
+                      </>
                     )}
                   </Avatar>
                   <div
@@ -136,6 +141,7 @@ const ChatSection = () => {
               <div className="flex justify-start">
                 <div className="flex items-start gap-3">
                   <Avatar className="h-10 w-10 border border-primary/10">
+                    <AvatarImage src={DINGDANGMAO_AVATAR_SRC} alt="叮当猫" />
                     <AvatarFallback className="bg-primary text-primary-foreground">
                       <Bot className="h-5 w-5" />
                     </AvatarFallback>
@@ -194,7 +200,7 @@ const ChatSection = () => {
       </Card>
       
       <p className="text-center text-xs text-muted-foreground mt-4 italic opacity-70">
-        AI 数字分身基于林安的个人信息生成，回答内容仅供参考
+        AI 数字分身基于 Susie 的个人信息生成，回答内容仅供参考
       </p>
     </div>
   );

@@ -18,7 +18,7 @@ const Home = () => {
           <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold shadow-md shadow-primary/20">
             林
           </div>
-          <span className="font-bold text-xl tracking-tight text-primary">林安的个人主页</span>
+          <span className="font-bold text-xl tracking-tight text-primary">Susie 的个人主页</span>
         </div>
         <div className="flex items-center space-x-4">
           <div className="hidden md:flex items-center space-x-6 mr-6">
@@ -72,7 +72,7 @@ const Home = () => {
             </a>
           </div>
           <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground font-medium">© 2026 林安个人主页 · 用 AI 赋能内容</p>
+            <p className="text-sm text-muted-foreground font-medium">© 2026 Susie 个人主页 · 用 AI 赋能内容</p>
             <p className="text-xs text-muted-foreground/50">简约 · 清爽 · 科技感</p>
           </div>
         </div>
